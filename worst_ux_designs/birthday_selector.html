@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Selector</title>
+</head>
+
+<body>
+  <h1>Enter your birthday</h1>
+
+  <h2>Is this your birthday?</h2>
+  <div id="birthday_guess">
+    1 June 2001
+  </div>
+  <br>
+  <button id="yes" onclick="success()">
+    Yes
+  </button>
+
+  <button id="no" onclick="reroll()">
+    No
+  </button>
+  
+  <p id="res"></p>
+
+  <script>
+
+    const date_holder = document.getElementById("birthday_guess");
+    const res = document.getElementById("res");
+
+    const startDate = new Date(1990, 0, 1);
+    const endDate = new Date();
+    const currentYear = new Date().getFullYear();
+
+    const random_date_gen = function (start, end) {
+      const random_time_stamp = +start + Math.random() * (end - start);
+
+      random_date_data = [new Date(random_time_stamp).getDay(), new Date(random_time_stamp).getMonth(), new Date(random_time_stamp).getFullYear()];
+
+      return random_date_data
+    };
+
+    const determine_month = function (data) {
+      const months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      parsed_months = months[data[1]]
+
+      return parsed_months
+    };
+
+    const reroll = function () {
+      new_date = random_date_gen(startDate, endDate);
+
+      new_month = determine_month(new_date)
+      console.log(new_month)
+
+      parsed_date = `${new_date[0]} ${new_month} ${new_date[2]}`
+
+
+      date_holder.innerText = parsed_date;
+    };
+
+    const success = function () {
+      res.innerText = `Your Birthday is on ${parsed_date}. You are ${currentYear - new_date[2]} years old!`;
+    };
+
+    window.addEventListener('load', (event) => { reroll(); });
+
+  </script>
+
+</body>
+
+</html>

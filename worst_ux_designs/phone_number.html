@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Number Choice</title>
+</head>
+
+<body>
+  <h1>Enter your phone number</h1>
+
+  <label for="phone">Phone number:</label>
+  <input type="range" min="60000000" max="99999999" step="1" value="61234567" name="phone">
+  <span id="phone-value">61234567</span>
+  <p>Use the slider to select your phone number. The range is from 60000000 to 99999999.</p>
+
+  <script>
+    const phoneInput = document.querySelector('input[name="phone"]');
+    const phoneValue = document.getElementById('phone-value');
+
+    phoneInput.addEventListener('input', () => {
+      phoneValue.textContent = phoneInput.value;
+    });
+  </script>
+</body>
+
+</html>
